@@ -1,26 +1,167 @@
+/* === Tailwind v4 core import === */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* === Tailwind v4 design tokens via @theme inline === */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Font Family (optional if using next/font) */
+  --font-poppins: 'Poppins', sans-serif;
+
+  /* Border radius system */
+  --radius: 0.5rem;
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Colors (HSL for Tailwind design tokens) */
+  --border: 240, 5%, 91%;
+  --input: 240, 5%, 85%;
+  --ring: 240, 5%, 75%;
+  --background: 0, 0%, 100%;
+  --foreground: 240, 10%, 3.9%;
+
+  --primary: 240, 100%, 60%;
+  --primary-foreground: 0, 0%, 100%;
+
+  --secondary: 240, 4.8%, 95.9%;
+  --secondary-foreground: 240, 5%, 30%;
+
+  --destructive: 0, 85%, 60%;
+  --destructive-foreground: 0, 0%, 100%;
+
+  --muted: 240, 4.8%, 90%;
+  --muted-foreground: 240, 4.8%, 40%;
+
+  --accent: 240, 4.8%, 85%;
+  --accent-foreground: 240, 4.8%, 20%;
+
+  --popover: 0, 0%, 100%;
+  --popover-foreground: 240, 10%, 3.9%;
+
+  --card: 0, 0%, 100%;
+  --card-foreground: 240, 10%, 3.9%;
+
+  /* Animations */
+  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* === Global base styles === */
+body {
+  font-family: var(--font-poppins);
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* === Keyframes === */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes scroll {
+  to {
+    transform: translate(calc(-50% - 0.5rem));
+  }
+}
+
+/* === Utility animations (optional if you use classes directly) === */
+.accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+.spotlight {
+  animation: var(--animate-spotlight);
+}
+
+.shimmer {
+  animation: var(--animate-shimmer);
+}
+
+.scroll {
+  animation: var(--animate-scroll);
+}
+
+/* === Gradient Backgrounds === */
+.bg-gradient-radial {
+  background-image: radial-gradient(var(--tw-gradient-stops));
+}
+
+.bg-gradient-conic {
+  background-image: conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops));
+}
+
+.bg-primary-gradient {
+  background-image: linear-gradient(92.88deg, rgb(69, 94, 181) 9.16%, rgb(86, 67, 204) 43.89%, rgb(103, 63, 215) 64.72%);
+}
+
+.bg-page-gradient {
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120,119,198,0.3), transparent);
+}
+
+.bg-hero-gradient {
+  background-image:
+    radial-gradient(ellipse 50% 80% at 20% 40%, rgba(93,52,221,0.1), transparent),
+    radial-gradient(ellipse 50% 80% at 80% 50%, rgba(120,119,198,0.15), transparent);
+}
+
+.bg-hero-glow {
+  background-image: conic-gradient(
+    from 230.29deg at 51.63% 52.16%,
+    rgb(36, 0, 255) 0deg,
+    rgb(0, 135, 255) 67.5deg,
+    rgb(108, 39, 157) 198.75deg,
+    rgb(24, 38, 163) 251.25deg,
+    rgb(54, 103, 196) 301.88deg,
+    rgb(105, 30, 255) 360deg
+  );
+}
+
+.bg-glow-lines {
+  background-image: linear-gradient(var(--direction), #9d9bf2 0.43%, #7877c6 14.11%, rgba(120,119,198,0) 62.95%);
+}
+
+.bg-radial-faded {
+  background-image: radial-gradient(circle at bottom center, var(--color), transparent 70%);
+}
+
+.bg-glass-gradient {
+  background-image: linear-gradient(rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.05) 100%);
 }
